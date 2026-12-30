@@ -254,7 +254,7 @@ static void remove_tree(const char *path, int depth) {
     rmdir(path);
 }
 
-/* Where launchers and Dolphin Depot install CubeBrowser on the card. The
+/* Where launchers expect CubeBrowser on the card. The
  * release zip holds that folder: cubebrowser/ with default.dol, opening.bnr
  * and the gcbrowser folder (older releases: cubebrowser.dol and gcbrowser
  * at the top of the zip). */
@@ -320,7 +320,7 @@ static bool find_target(char *out, size_t cap) {
         if (!strncasecmp(name, "cubebrowser", 11) && !strstr(name, ".old") && !strstr(name, ".new")) { match = i; matches++; }
     }
     if (matches == 1) { snprintf(out, cap, "%s", found[match]); return true; }
-    /* the way launchers and Dolphin Depot install it */
+    /* where launchers expect it */
     snprintf(out, cap, "sd:/" APP_DIR "/default.dol");
     return is_file(out);
 }
